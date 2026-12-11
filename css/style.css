@@ -498,6 +498,13 @@ MEDIA QUERIES
 -------------------------------------------------------------------
 */
 
+@media (display-mode: standalone) {
+	header,
+	footer {
+		padding-inline: 24px;
+	}
+}
+
 @media (hover: hover) {
 	:is(#hamburger, #optionsDialog button, footer .social a):hover:not(:active) {
 		background-color: var(--control-hover-color);
