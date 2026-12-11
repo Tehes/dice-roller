@@ -1,7 +1,7 @@
 {
     "short_name": "dice roller",
     "name": "dice roller",
-    "description": "A dice roller app that allows you to roll and lock dice for games like Yahtzee.",
+    "description": "A virtual dice tray for board games and tabletop RPGs.",
     "icons": [
         {
             "src": "icons/favicon.svg",

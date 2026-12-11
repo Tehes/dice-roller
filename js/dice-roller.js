@@ -18,13 +18,14 @@ Variables
 ---------------------------------------------------------------------------------------------------*/
 // Select all elements representing the faces of the dice
 const diceFaces = document.querySelectorAll(".face");
-let numberOfDice = getRndInteger(1, 6); // Initialize number of dice randomly
+const slider = document.querySelector("#slider");
+let numberOfDice = Number(slider.defaultValue);
 let previousNumberOfDice = numberOfDice;
 let activeMode = "";
 const diceContainer = document.querySelector("#dices");
 const menuButton = document.querySelector("#hamburger");
-const sidebar = document.querySelector("nav");
-const slider = document.querySelector("#slider");
+const optionsDialog = document.querySelector("#optionsDialog");
+const optionsBackdrop = document.querySelector("#optionsBackdrop");
 slider.value = numberOfDice;
 const sides = document.querySelector("select");
 let maxSides = 6; // Default number of sides is 6
@@ -60,7 +61,7 @@ const longPressThreshold = 500; // Threshold to define long press
 const isTouchDevice = "ontouchstart" in window || navigator.maxTouchPoints;
 
 const USE_SERVICE_WORKER = true;
-const SERVICE_WORKER_VERSION = "2026-12-11-v5";
+const SERVICE_WORKER_VERSION = "2026-12-11-v6";
 const AUTO_RELOAD_ON_SW_UPDATE = true; // reload page once after an update
 
 /* --------------------------------------------------------------------------------------------------
@@ -239,11 +240,6 @@ function cancelLongPress(ev) {
     }
 }
 
-// Toggles the visibility of the sidebar
-function toggleSidebar() {
-    sidebar.classList.toggle("open");
-}
-
 // Updates the number of dice and the number of sides, then re-renders the dice
 function setOptions() {
     const modeKey = diceModes[sides.value] ? sides.value : "";
@@ -274,8 +270,11 @@ function init() {
     document.addEventListener("touchstart", function () { }, false);
     renderDice(); // Render the dice based on initial settings
 
-    // Set up event listeners for menu button, slider, and sides selector
-    menuButton.addEventListener("click", toggleSidebar, false);
+    menuButton.addEventListener("click", () => {
+        optionsDialog.showModal();
+        optionsDialog.focus();
+    });
+    optionsBackdrop.addEventListener("click", () => optionsDialog.close());
     slider.addEventListener("input", setOptions, false);
     sides.addEventListener("change", setOptions, false);
 
